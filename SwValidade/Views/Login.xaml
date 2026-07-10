@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SwValidade.Views.Login"
+             NavigationPage.HasNavigationBar="False"             
+             BackgroundColor="White"
+             >
+
+    <StackLayout>
+        <StackLayout VerticalOptions="CenterAndExpand">
+            <Image x:Name="img_login" Source="{Binding Img_Empresa}" WidthRequest="200" HeightRequest="200" BackgroundColor="White" VerticalOptions="CenterAndExpand"/>
+            <StackLayout Orientation="Vertical" Padding="30,30,30,0">
+                <Entry  x:Name="NomedeID" Placeholder="Usuário" PlaceholderColor="Gray" FontAttributes="Bold" TextColor="Black" HorizontalOptions="CenterAndExpand" WidthRequest="335" FontSize="Large" HorizontalTextAlignment="Center" ScaleY="0.8"/>
+                <StackLayout Orientation="Horizontal" HorizontalOptions="CenterAndExpand" ScaleY="0.8">
+                    <Entry  IsPassword="True" x:Name="Ent_Senha" Placeholder="Senha" PlaceholderColor="Gray" FontAttributes="Bold" TextColor="Black" WidthRequest="300" FontSize="Large" HorizontalTextAlignment="Center" ScaleY="0.8"/>
+                    <Image x:Name="imagemVisibilidade" WidthRequest="35" HeightRequest="35" HorizontalOptions="End" Source="invisible.jpg" Margin="5" ScaleY="0.8">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="MudarVisibilidade"></TapGestureRecognizer>
+                        </Image.GestureRecognizers>
+                    </Image>
+                </StackLayout>
+                <Button Text="Entrar" Clicked="Logar" FontSize="Large" BackgroundColor="#16447b" TextColor="Black" CornerRadius="15" ScaleY="0.8" ></Button>
+            </StackLayout>
+        </StackLayout>
+        <StackLayout Orientation="Vertical" VerticalOptions="EndAndExpand" >
+            <Label Text=" Software Informática" TextColor="Blue" FontSize="Medium"  FontAttributes="Bold" HorizontalOptions="Center" />
+            <Label Text="(31) 3478-2200"
+                       TextColor="Red"
+                       FontAttributes="Italic"
+                       HorizontalOptions="Center"                       
+                       FontSize="Medium"
+                       />
+        </StackLayout>
+    </StackLayout>
+
+</ContentPage>

@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             x:Class="SwValidade.Views.AtualizarProduto"
+             xmlns:local="clr-namespace:SwValidade.Views"
+             
+             Title = "Alterar Data de Validade">
+    <ContentPage.Content>
+        <StackLayout>
+       
+                <Label TextColor="Black" FontAttributes="Bold" Padding="10" HorizontalOptions="CenterAndExpand" Text="{Binding PR_DESCRIÇÃO}" FontSize="Title"/>
+                <Grid Padding="1">
+                    <local:PinchToZoomContainer>
+                        <local:PinchToZoomContainer.Content>
+                            <Image x:Name="imagemProduto" HeightRequest="200" WidthRequest="200"  HorizontalOptions="Center" Source="{Binding FOTO}" />
+                        </local:PinchToZoomContainer.Content>
+                    </local:PinchToZoomContainer>
+                </Grid>
+            <ScrollView 
+                IsVisible="true"  >
+                <StackLayout>
+                    <Grid ColumnSpacing="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="0.6*"/>
+                        <ColumnDefinition Width="0.4*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>                       
+                    </Grid.RowDefinitions>
+                    
+                    <Label TextColor="Black"  FontAttributes="Bold" Text="Codigo do produto:" FontSize="Medium" HorizontalOptions="StartAndExpand" Margin="15,0,0,0" Grid.Column="0" Grid.Row="0"/>
+                    <Label TextColor="Black"  FontAttributes="Bold" Text="Codigo de Barras:" FontSize="Medium" HorizontalOptions="StartAndExpand" Margin="15,0,0,0" Grid.Column="0" Grid.Row="1"/>
+                    <Label TextColor="Black"  FontAttributes="Bold" Text="Marca:" FontSize="Medium" HorizontalOptions="StartAndExpand" Margin="15,0,0,0" Grid.Column="0" Grid.Row="2"/>
+                    <Label TextColor="Black"  FontAttributes="Bold" Text="Referência:" FontSize="Medium" HorizontalOptions="StartAndExpand" Margin="15,0,0,0" Grid.Column="0" Grid.Row="3"/>
+                    <Label TextColor="Black" FontAttributes="Bold"  Text="Unidade:" FontSize="Medium" HorizontalOptions="StartAndExpand" Margin="15,0,0,0" Grid.Column="0" Grid.Row="4"/>
+                    <Label TextColor="Black"  FontAttributes="Bold" Text="Qtd em estoque:" FontSize="Medium" HorizontalOptions="StartAndExpand" Margin="15,0,0,0" Grid.Column="0" Grid.Row="5"/>
+                    <Label Text="Data Validade Atual: " FontAttributes="Bold" FontSize="Medium" TextColor="Black" HorizontalOptions="StartAndExpand" Margin="15,0,0,0" Grid.Column="0" Grid.Row="6"/>
+
+                    <Label  x:Name="lbl_cod" TextColor="Black"  Text="{Binding PR_COD}" FontSize="Medium" HorizontalOptions="StartAndExpand" Margin="0,0,15,0" Grid.Column="1" Grid.Row="0"/>
+                    <Label  x:Name="lbl_codBar" TextColor="Black"  Text="{Binding VD_COD_BAR}" FontSize="Medium" HorizontalOptions="StartAndExpand" Margin="0,0,15,0" Grid.Column="1" Grid.Row="1" />
+                    <Label  x:Name="lbl_for" TextColor="Black"  Text="{Binding PR_COD_FOR}" FontSize="Medium" HorizontalOptions="StartAndExpand" Margin="0,0,15,0" Grid.Column="1" Grid.Row="2"/>
+                    <Label  x:Name="lbl_mod_for" TextColor="Black"  Text="{Binding PR_MOD_FOR}" FontSize="Medium" HorizontalOptions="StartAndExpand" Margin="0,0,15,0" Grid.Column="1" Grid.Row="3"/>
+                    <Label  x:Name="lbl_un" TextColor="Black"  Text="{Binding UN_COD}" FontSize="Medium" HorizontalOptions="StartAndExpand" Margin="0,0,15,0" Grid.Column="1" Grid.Row="4"/>
+                    <Label  x:Name="lbl_qtd" TextColor="Black"  Text="{Binding VD_QTD_EST}" FontSize="Medium" HorizontalOptions="StartAndExpand" Margin="0,0,15,0" Grid.Column="1" Grid.Row="5"/>
+                    <Label x:Name="lbl_pR_DAT_VALIDADE" TextColor="Black"  Text="{Binding PR_DAT_VALIDADE}" FontSize="Medium" HorizontalOptions="StartAndExpand" Margin="0,0,15,0" Grid.Column="1" Grid.Row="6"/>
+                </Grid>
+
+                
+
+
+
+                <Frame BorderColor="Black" CornerRadius="15" HorizontalOptions="CenterAndExpand" HeightRequest="80" WidthRequest="250">
+                    <StackLayout HorizontalOptions="CenterAndExpand"  >
+                        <Label Text="Alterar Data de Validade:" FontSize="Medium" TextColor="Black" FontAttributes="Bold"  HorizontalOptions="CenterAndExpand" />
+                        <StackLayout HorizontalOptions="CenterAndExpand" Orientation="Horizontal">
+                            <Image Source="calendario_icon.png" HeightRequest="40" WidthRequest="40" />
+                            <DatePicker Format="dd/MM/yyyy" TextColor="Black" Date="{Binding SelectFromDate}"   Margin="1" x:Name="dtp_Validade"/>
+                            <Button x:Name="InserirData" TextColor="Black" Text="Alterar" FontSize="Medium" ScaleX="0.8" ScaleY="0.8" Padding="2" BackgroundColor="#1876d0" CornerRadius="15" Margin="5"  Clicked="AlterarDataValidade" BorderWidth="1" BorderColor="Black" />
+
+                        </StackLayout>
+                    </StackLayout>
+                </Frame>
+            </StackLayout>
+        </ScrollView>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

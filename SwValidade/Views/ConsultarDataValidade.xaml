@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             x:Class="SwValidade.Views.ConsultarDataValidade"
+             xmlns:local="clr-namespace:SwValidade.Views"
+             Title="Consulta Validade no Período"
+             >
+
+    <ContentPage.Content >
+
+        <StackLayout >
+            <Label HorizontalOptions="Center" FontAttributes="Bold" TextColor="Black" FontSize="Medium" >Selecione o período desejado!</Label>
+            <StackLayout Orientation="Horizontal" HorizontalOptions="CenterAndExpand" Margin="2">
+                <Label TextColor="Black" VerticalTextAlignment="Center"   Text="Inicio:" FontSize="Small"/>
+                <DatePicker x:Name="dtInicio" Format="dd/MM/yyyy" VerticalOptions="Center"  FontSize="Small" DateSelected="dtInicio_DateSelected" TextColor="Black" ></DatePicker>
+                <Label TextColor="Black"  VerticalTextAlignment="Center"   Text="Fim:" FontSize="Small"/>
+                <DatePicker x:Name="dtFim" Format="dd/MM/yyyy" VerticalOptions="Center" FontSize="Small" DateSelected="dtFim_DateSelected" TextColor="Black" ></DatePicker>
+                <Button x:Name="btn_pesquisa"  ImageSource="lupa.png" HeightRequest="50" WidthRequest="50"  HorizontalOptions="Fill"  BorderWidth="2" FontAttributes="Bold" CornerRadius="45" TextColor="Black" FontSize="Medium" BorderColor="#B6B6B6" BackgroundColor="#EEEEEE" Scale="0.7" Clicked="Btn_Pesquisar"></Button>
+
+            </StackLayout>
+            <Label  HorizontalOptions="Start"  TextColor="Black"  FontSize="Medium">Produtos dentro do período selecionado:</Label>
+            <StackLayout>
+                <Grid  ColumnSpacing="1"  >
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition  Width="*"/>
+
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition  Height="60" />
+                        <RowDefinition Height="*"/>
+
+
+
+                    </Grid.RowDefinitions>
+                    <!--<Label Text="#" Grid.Row="0" Grid.Column="0" VerticalOptions="Center" HorizontalOptions="Center"  FontAttributes="Bold"/>-->
+                    <StackLayout Grid.Row="0" Grid.ColumnSpan="3" Orientation="Horizontal"  BackgroundColor="#6487ce" >
+                        <Image x:Name="imagemTeste"  Margin="5,0,0,0" HorizontalOptions="StartAndExpand"  WidthRequest="60" HeightRequest="60"  Source="{Binding imagem}"    />
+                        <Label Text="Produto" VerticalOptions="Center"  TextColor="Black"  HorizontalOptions="CenterAndExpand"  FontSize="Medium" FontAttributes="Bold" />
+                        <Label Text="Data de Validade" VerticalOptions="Center" TextColor="Black" Padding="0,0,5,0"  HorizontalOptions="EndAndExpand"   FontSize="Medium" FontAttributes="Bold" LineBreakMode="NoWrap"  />
+                    </StackLayout>
+                    <ListView x:Name="ListItemEscolha" HasUnevenRows="True" Grid.ColumnSpan="3" Grid.Row="1"  SeparatorColor="#6487ce"
+                SeparatorVisibility="Default"  ItemSelected="ItemSelecionado"   CachingStrategy="RecycleElement"  VerticalScrollBarVisibility="Always">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <ViewCell>
+                                    
+                                        <Grid Grid.Row="1" ColumnSpacing="1" >
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition  Width="*" />
+                                                <ColumnDefinition Width="2*"/>
+                                                <ColumnDefinition  Width="*"/>
+
+                                            </Grid.ColumnDefinitions>                                
+                                
+                                            <Image x:Name="imagemTeste1" HorizontalOptions="Start" Source="{Binding FOTO}" Grid.Column="0"  WidthRequest="75" HeightRequest="75"/>
+                                            <Label x:Name="lbl_prDesc"  Text="{Binding PR_DESCRIÇÃO}" Grid.Column="1" VerticalOptions="Center" FontSize="Small"  TextColor="Black" HorizontalOptions="Start" />
+                                            <Label Text="{Binding PR_DAT_VALIDADE}" VerticalOptions="Center" Grid.Column="2" FontSize="Small" TextColor="Black" />
+                                        
+                                    </Grid>
+                                    
+                                </ViewCell>
+
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+
+                    </ListView >
+                </Grid>
+            </StackLayout>
+
+            <StackLayout VerticalOptions="EndAndExpand"  BackgroundColor="Black" Orientation="Horizontal">
+                <Label x:Name="lbl_server" Text="" HorizontalTextAlignment="Start" FontAttributes="Bold" FontSize="13"  TextColor="White" HorizontalOptions="Start" VerticalTextAlignment="End" />
+                <Label x:Name="lbl_version" HorizontalTextAlignment="End" VerticalTextAlignment="End" FontAttributes="Bold" FontSize="13" TextColor="White" HorizontalOptions="EndAndExpand"/>
+            </StackLayout>
+
+
+
+
+        </StackLayout>
+
+    </ContentPage.Content>
+
+
+
+</ContentPage>

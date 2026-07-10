@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SwValidade.Views.ModalItens"
+             BackgroundColor="Transparent"
+             NavigationPage.HasNavigationBar="False" 
+             >
+  <ContentPage.Content>
+      <StackLayout WidthRequest="370" HeightRequest="150" HorizontalOptions="CenterAndExpand" VerticalOptions="CenterAndExpand" BackgroundColor="Transparent">
+            <Frame CornerRadius="10" HorizontalOptions="CenterAndExpand" VerticalOptions="CenterAndExpand"  BackgroundColor="Gray" Margin="0" Padding="0" BorderColor="Black" >
+                <Grid Padding="5" ColumnDefinitions="30,30,120,180"  ColumnSpacing="0" RowSpacing="0"  RowDefinitions="40,1,*" >
+                    
+                        <Label Text="PR_COD" HorizontalOptions="CenterAndExpand" FontAttributes="Bold" VerticalOptions="CenterAndExpand" Grid.Column="0" Grid.Row="0"/>
+                    <Label Text="UN_COD" HorizontalOptions="CenterAndExpand" FontAttributes="Bold" VerticalOptions="CenterAndExpand" Grid.Column="1" Grid.Row="0"/>
+                    <Label Text="COD_BAR" HorizontalOptions="CenterAndExpand"  FontAttributes="Bold" VerticalOptions="CenterAndExpand" Grid.Column="2" Grid.Row="0"/>
+                    <Label Text="DESCRIÇÂO" HorizontalOptions="Center" FontAttributes="Bold" VerticalOptions="CenterAndExpand"  Grid.Column="3" Grid.Row="0" />
+                    
+                    <Frame BackgroundColor="Black" Grid.ColumnSpan="4" Grid.Row="1"/>
+                    <ListView  x:Name="Lista" Grid.ColumnSpan="4" Grid.Row="2" BackgroundColor="LightGray" ItemSelected="Lista_ItemSelected"  SeparatorVisibility="None" SeparatorColor="Black">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                                <ViewCell>
+                                    <Grid Grid.ColumnSpan="4"  Grid.Row="2" ColumnSpacing="0"  RowSpacing="0" Margin="0" Padding="0" >
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition  Width="30" />
+                                            <ColumnDefinition Width="30"/>
+                                            <ColumnDefinition  Width="120"/>
+                                            <ColumnDefinition  Width="180"/>
+
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition  Height="40" />
+                                            <RowDefinition Height="1"/>
+                                            
+
+                                        </Grid.RowDefinitions>
+                                        <Label HorizontalOptions="CenterAndExpand" FontAttributes="Bold" Text="{Binding PR_COD}" Grid.Column="0" Grid.Row="0" />
+                                        <Label HorizontalOptions="CenterAndExpand" FontAttributes="Bold" Text="{Binding UN_COD}" Grid.Column="1" Grid.Row="0"  />
+                                        <Label HorizontalOptions="CenterAndExpand" FontAttributes="Bold" Text="{Binding VD_COD_BAR}" Grid.Column="2" Grid.Row="0" />
+                                        <Label HorizontalOptions="CenterAndExpand" FontAttributes="Bold" Text="{Binding PR_DESCRIÇÃO}" Grid.Column="3" Grid.Row="0"  LineBreakMode="NoWrap" />
+                                        <Frame BackgroundColor="Black" Grid.ColumnSpan="4" Grid.Row="1"/>
+
+                                    </Grid>
+                                </ViewCell>
+                            </DataTemplate>
+                    </ListView.ItemTemplate>
+                    
+                </ListView>
+                </Grid>
+            </Frame>
+        </StackLayout>          
+  </ContentPage.Content>
+</ContentPage>

@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:SwValidade.Views"
+             x:Class="SwValidade.Views.Opcoes"
+             Title="Opções de Conexão">
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout>            
+                  <!--AREA DE IP-->
+                    <StackLayout Orientation="Horizontal" HorizontalOptions="FillAndExpand">
+                        <Label x:Name="IP_servidor" Text="IP local do servidor" FontAttributes="Bold" FontSize="Medium" TextColor="Black" HorizontalOptions="Start" Margin="15,10,0,10" VerticalOptions="Center" />
+                        <Image  Scale="0.8" WidthRequest="35" HeightRequest="35" HorizontalOptions="EndAndExpand" VerticalOptions="Center" x:Name="info_IP_Button" Source="infooutline.png" Margin="10,0,20,0">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="Info_IP"></TapGestureRecognizer>
+                            </Image.GestureRecognizers>
+                        </Image>
+                    </StackLayout>
+
+                    <StackLayout Orientation="Horizontal" Margin="10,0" HorizontalOptions="Center">                        
+                            <Entry x:Name="entr_nomeserver" TextColor="Black" IsEnabled="False" Placeholder="IP do servidor" PlaceholderColor="#B9B9B9" HorizontalTextAlignment="Center"/>
+                           <Switch x:Name="btn_ip_ativo" IsToggled="false" Margin="15,0,0,0"  Toggled="btn_ip_ativo_Toggled"/>
+                    </StackLayout>
+                    <StackLayout Orientation="Horizontal" Margin="10,0" >
+                        <!--<Button x:Name="btn_salvar" Text="Salvar IP" Font="Large" BorderWidth="2" Padding="10" FontAttributes="Bold" CornerRadius="15" TextColor="White" BackgroundColor="#23118e" BorderColor="#FF020C" Scale="0.75" Clicked="SalvarIP"/>-->
+                    <Picker x:Name="pkLoja" Title="Selecione a Loja" IsVisible="false" Margin="0" TextColor="Black" FontSize="Small" HorizontalOptions="StartAndExpand" SelectedIndexChanged="pkLoja_SelectedIndexChanged">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Montmor</x:String>
+                                <x:String>Araujo</x:String>                                
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                    <Button x:Name="btn_salvar" Text="Salvar IP" IsEnabled="False" HorizontalOptions="CenterAndExpand" Font="Large" BorderWidth="2" Padding="10" FontAttributes="Bold" CornerRadius="15" TextColor="Black" BorderColor="#B6B6B6" BackgroundColor="#EEEEEE" Scale="0.75" Clicked="SalvarIP"/>
+                    </StackLayout>
+                <Frame BackgroundColor="Black" WidthRequest="0.8"/>
+                <StackLayout Orientation="Horizontal"  Margin="5">
+                    <Label Text="Data inicio = Hoje + X dias:" TextColor="Black" VerticalOptions="CenterAndExpand" HorizontalOptions="StartAndExpand" FontSize="Medium" FontAttributes="Bold"/>
+                    <StackLayout HorizontalOptions="EndAndExpand" Orientation="Horizontal" VerticalOptions="StartAndExpand">
+                        <Entry x:Name="entr_Pinicio" Keyboard="Numeric" Placeholder="(dias)"  PlaceholderColor="#B9B9B9"   TextColor="Black" WidthRequest="50"  Margin="0" HorizontalTextAlignment="Center" />
+                        <Button ImageSource="disquete.png" BackgroundColor="Black" Clicked="Pinicio_click" VerticalOptions="CenterAndExpand" WidthRequest="30"  HeightRequest="30"/>
+                    </StackLayout>
+                </StackLayout>
+                <StackLayout Orientation="Horizontal"  Margin="5">
+                    <Label Text="Intervalo entre Data Inicio e Fim:" HorizontalOptions="StartAndExpand" VerticalOptions="CenterAndExpand" TextColor="Black"  FontSize="Medium" FontAttributes="Bold"/>
+                    <StackLayout HorizontalOptions="EndAndExpand" Orientation="Horizontal" Margin="0" Padding="0" VerticalOptions="StartAndExpand">
+                    <Entry x:Name="entr_Pintervalo" Keyboard="Numeric"  Placeholder="(dias)"  PlaceholderColor="#B9B9B9" TextColor="Black" WidthRequest="50"  Margin="0" HorizontalTextAlignment="Center" />
+                    <Button ImageSource="disquete.png" BackgroundColor="Black"  Clicked="Pintervalo_click" VerticalOptions="CenterAndExpand"   WidthRequest="30" Margin="0" HeightRequest="30"/>
+                    </StackLayout>
+                </StackLayout>
+                </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             xmlns:local="clr-namespace:SwValidade.Views"
+             x:Class="SwValidade.Views.ConsultarProduto"
+             Title="Consulta Preço/Produto"
+             >
+    <ContentPage.Content>
+
+        <StackLayout>
+            <StackLayout Orientation="Horizontal" VerticalOptions="Start" HorizontalOptions="CenterAndExpand" Margin="10,5,10,0">
+                <Entry x:Name="entr_codBarras" TextColor="Black" Placeholder="Cod.Barras/Cod.Interno" PlaceholderColor="#B9B9B9" Completed="Entr_codBarras"  HorizontalTextAlignment="Center" Keyboard="Numeric"/>
+                <Button ImageSource="lupa.png" BorderWidth="2"  CornerRadius="15" WidthRequest="40" HeightRequest="40"  FontSize="Small" BackgroundColor="White" Clicked="Pesquisar" ScaleY="0.8" />
+                <Button ImageSource="cod_bar.png" BorderWidth="2" WidthRequest="40" HeightRequest="40"  FontAttributes="Bold" CornerRadius="15" TextColor="Black" FontSize="Small" BorderColor="#B6B6B6" Margin="5,0,25,0" BackgroundColor="#EEEEEE" Clicked="OpenScanner" ScaleY="0.8"/>
+            </StackLayout>
+            
+                    <Label x:Name="lbl_desc" TextColor="Black"   Text="{Binding PR_DESCRIÇÃO}" Padding="20,0,20,0" FontSize="Title" FontAttributes="Italic" HorizontalOptions="CenterAndExpand" />
+                    <Grid Padding="1">
+                        <local:PinchToZoomContainer>
+                            <local:PinchToZoomContainer.Content>
+                                <Image x:Name="imagemProduto" HeightRequest="200" WidthRequest="200"  HorizontalOptions="Center" Source="{Binding FOTO}" />
+                            </local:PinchToZoomContainer.Content>
+                        </local:PinchToZoomContainer>
+                    </Grid>
+            <ScrollView>
+            <StackLayout x:Name="stck_etiqueta" Orientation="Horizontal" IsVisible="false"  >
+                
+                <StackLayout HorizontalOptions="Start" Padding="0" Spacing="0" Margin="0,4,0,0" VerticalOptions="StartAndExpand">
+                    <Label Text="Etiqueta" FontSize="13" FontAttributes="Bold" TextColor="Black"/>
+                    <CheckBox x:Name="checkbox"  CheckedChanged="checkbox_CheckedChanged" IsChecked="False" HorizontalOptions="CenterAndExpand"/>
+                </StackLayout>
+                    <Label  x:Name="lbl_preço" TextColor="Red"  FontSize="30" FontAttributes="Italic" HorizontalOptions="CenterAndExpand" VerticalOptions="CenterAndExpand"  Margin="10,0,10,0" />
+                <Button x:Name="imgPreco" IsVisible="false" ImageSource="troca.png" HeightRequest="40" BackgroundColor="White" WidthRequest="40" HorizontalOptions="EndAndExpand" VerticalOptions="Center" Clicked="imgPreco_Clicked" />
+                
+            </StackLayout>
+            </ScrollView>
+            <StackLayout x:Name="fPreco" HorizontalOptions="CenterAndExpand"  IsVisible="false" Orientation="Horizontal" Padding="0">
+                <Label Text="R$" VerticalTextAlignment="Center"  FontSize="Medium" TextColor="Black"/>
+                <Entry x:Name="entr_Preco"  Placeholder="Novo Valor (99,99)" Keyboard="Numeric" TextColor="Black" PlaceholderColor="Black"/>
+                <Button x:Name="InserirPreco" VerticalOptions="CenterAndExpand" ImageSource="disquete.png" WidthRequest="30" HeightRequest="30"  BackgroundColor="Black" CornerRadius="5"   Clicked="AlterarPreco" BorderWidth="1" BorderColor="Gray" />
+            </StackLayout>
+            <ScrollView>
+            <StackLayout x:Name="stk_desc" Orientation="Horizontal" Padding="0" HorizontalOptions="CenterAndExpand" Spacing="3" IsVisible="false">
+                <Label Text="Desconto (Max):" VerticalTextAlignment="Center"  FontSize="Medium" TextColor="Black"/>
+                <Entry x:Name="entr_desc" VerticalTextAlignment="Center" WidthRequest="40" HorizontalTextAlignment="Center" Placeholder="{Binding PR_DESC_MAX}"  FontSize="Medium" TextColor="Black" />
+                <Button ImageSource="seta.png"   HeightRequest="32" WidthRequest="43" CornerRadius="5" VerticalOptions="CenterAndExpand" HorizontalOptions="CenterAndExpand" Clicked="Button_Clicked" BackgroundColor="LightGray" BorderColor="Black" BorderWidth="1" Margin="5,0,0,0" Padding="0"/>
+                <Label x:Name="lbl_nvPreco" Text="Valor" VerticalTextAlignment="Center"  FontSize="Medium" TextColor="Red" Margin="10,0,0,0"/>
+            </StackLayout>
+            </ScrollView>
+            <ScrollView VerticalScrollBarVisibility="Always" >
+                <StackLayout Margin="0,0,0,15">
+                    <Grid ColumnSpacing="0" RowSpacing="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="0.55*"/>
+                            <ColumnDefinition Width="0.45*"/>                          
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions >
+                            <RowDefinition/>
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition/>
+                            <RowDefinition />
+                            <RowDefinition/>
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            
+                            
+                        </Grid.RowDefinitions>
+                        
+                        
+                        <Label TextColor="Black"  FontAttributes="Bold" Text="Codigo do produto:" FontSize="16" HorizontalOptions="StartAndExpand" Margin="15,0,0,0" Grid.Column="0" Grid.Row="0"/>
+                        <Label TextColor="Black"  FontAttributes="Bold" Text="Codigo de Barras:" FontSize="16" HorizontalOptions="StartAndExpand" Margin="15,0,0,0" Grid.Column="0" Grid.Row="1"/>
+                        <Label TextColor="Black"  FontAttributes="Bold" Text="Marca:" FontSize="16" HorizontalOptions="StartAndExpand" Margin="15,0,0,0" Grid.Column="0" Grid.Row="2"/>
+                        <Label TextColor="Black"  FontAttributes="Bold" Text="Referência:" FontSize="16" HorizontalOptions="StartAndExpand" Margin="15,0,0,0" Grid.Column="0" Grid.Row="3"/>
+                        <Label TextColor="Black" FontAttributes="Bold"  Text="Unidade:" FontSize="16" HorizontalOptions="StartAndExpand" Margin="15,0,0,0" Grid.Column="0" Grid.Row="4"/>
+                        <Label TextColor="Black"  FontAttributes="Bold" Text="Qtd em estoque:" FontSize="16" HorizontalOptions="StartAndExpand" Margin="15,0,0,0" Grid.Column="0" Grid.Row="5"/>
+                        <Label TextColor="Black" FontAttributes="Bold"  Text="Qtd por embalagem:" FontSize="16" HorizontalOptions="StartAndExpand" Margin="15,0,0,0" Grid.Column="0" Grid.Row="6"/>
+                        <Label Text="Data Validade: " FontAttributes="Bold" FontSize="16" TextColor="Black" HorizontalOptions="StartAndExpand" Margin="15,0,0,0" Grid.Column="0" Grid.Row="7"/>
+                        <Label Text="Última Alt. Preço: " FontAttributes="Bold" FontSize="16" TextColor="Black" HorizontalOptions="StartAndExpand" Margin="15,0,0,0" Grid.Column="0" Grid.Row="8"/>
+                        
+                        <Label  x:Name="lbl_cod" TextColor="Black"  Text="{Binding PR_COD}" FontSize="16" HorizontalOptions="StartAndExpand" Margin="0,0,15,0" Grid.Column="1" Grid.Row="0"/>
+                        <Label  x:Name="lbl_codBar" TextColor="Black"  Text="{Binding VD_COD_BAR}" FontSize="16" HorizontalOptions="StartAndExpand" Margin="0,0,15,0" Grid.Column="1" Grid.Row="1" />
+                        <Label  x:Name="lbl_for" TextColor="Black"  Text="{Binding PR_COD_FOR}" FontSize="16" HorizontalOptions="StartAndExpand" Margin="0,0,15,0" Grid.Column="1" Grid.Row="2"/>
+                        <Label  x:Name="lbl_mod_for" TextColor="Black"  Text="{Binding PR_MOD_FOR}" FontSize="16" HorizontalOptions="StartAndExpand" Margin="0,0,15,0" Grid.Column="1" Grid.Row="3"/>                        
+                        <Label  x:Name="lbl_un" TextColor="Black"  Text="{Binding UN_COD}" FontSize="16" HorizontalOptions="StartAndExpand" Margin="0,0,15,0" Grid.Column="1" Grid.Row="4"/>
+                        <StackLayout Orientation="Horizontal" Grid.Column="1" Grid.Row="5" VerticalOptions="Center"  HorizontalOptions="StartAndExpand">
+                            <Label  x:Name="lbl_qtd" TextColor="Black"  Text="{Binding VD_QTD_EST}" FontSize="16"  Margin="0,0,0,0" />
+
+                            <Button x:Name="imgEstoque" IsVisible="false" ImageSource="troca.png" HeightRequest="30" VerticalOptions="StartAndExpand" WidthRequest="30" Clicked="imgEstoque_Clicked" BackgroundColor="White" />
+                            <StackLayout x:Name="fEstoque" Orientation="Horizontal" VerticalOptions="Start" IsVisible="false">
+                                <Entry x:Name="entr_Estoque" Placeholder="qtd " Keyboard="Numeric" HorizontalTextAlignment="Center" TextColor="Black" PlaceholderColor="Black"/>
+                            <Button x:Name="InserirEstoque" TextColor="Black" ImageSource="disquete.png" VerticalOptions="CenterAndExpand" WidthRequest="30" HeightRequest="30"  BackgroundColor="Black" CornerRadius="5"   Clicked="AlterarEstoque" BorderWidth="1" BorderColor="Gray" />
+                            </StackLayout>
+                            </StackLayout>
+                        <Label  x:Name="lbl_qtd_emb" TextColor="Black"  Text="{Binding vD_QTD_EMB}" FontSize="16" HorizontalOptions="StartAndExpand" Margin="0,0,15,0" Grid.Column="1" Grid.Row="6"/>
+                        <Label x:Name="lbl_pR_DAT_VALIDADE" TextColor="Black"  Text="{Binding pR_DAT_VALIDADE}" FontSize="16" HorizontalOptions="StartAndExpand" Margin="0,0,15,0" Grid.Column="1" Grid.Row="7"/>
+                        <Label x:Name="lbl_ULT_PRECO" TextColor="Black"  Text="{Binding datA_ULT_ALT_LOG_PREÇO}" FontSize="16" HorizontalOptions="StartAndExpand" Margin="0,0,15,0" Grid.Column="1" Grid.Row="8"/>
+                    </Grid>
+                
+                
+                </StackLayout>
+            </ScrollView>          
+
+            <StackLayout VerticalOptions="EndAndExpand"  BackgroundColor="Black" Orientation="Horizontal">
+                <Label x:Name="lbl_server" Text="" HorizontalTextAlignment="Start" FontAttributes="Bold" FontSize="13"  TextColor="White" HorizontalOptions="Start" VerticalTextAlignment="End" />
+                <Label x:Name="lbl_version" HorizontalTextAlignment="End" VerticalTextAlignment="End" FontAttributes="Bold" FontSize="13" TextColor="White" HorizontalOptions="EndAndExpand"/>
+            </StackLayout>
+        </StackLayout>
+
+    </ContentPage.Content>
+</ContentPage>
